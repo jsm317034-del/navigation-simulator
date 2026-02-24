@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+  <title>NAVIGATION SIMULATOR (PC VER.)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="root">
+    <canvas id="game"></canvas>
+
+    <div id="fogWarn" class="chip danger" hidden>
+      <span class="icon">⚠️</span>
+      <span>CAUTION: HEAVY FOG</span>
+    </div>
+
+    <button id="audioBtn" class="iconBtn" aria-label="Toggle audio" title="Audio">
+      <span id="audioIcon">🔊</span>
+    </button>
+
+    <div id="hud" hidden>
+      <div class="hudLeft">
+        <div class="card">
+          <div class="label">Mission Status</div>
+          <div class="value"><span id="score">0</span> <span class="sub">/ <span id="target">1000</span></span></div>
+        </div>
+        <div class="chips">
+          <div id="cargoChip" class="chip" data-off="true"><span class="icon">📦</span><span id="cargoText">Empty Hull</span></div>
+          <div id="dashChip" class="chip danger" hidden><span class="icon">⚡</span><span>Overdrive</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" hidden>
+      <div id="toastInner"></div>
+    </div>
+
+    <div id="menu" class="overlay">
+      <div class="panel">
+        <h1>OCEAN MISSION</h1>
+        <p class="subtitle">Tactical Maritime Logistics</p>
+
+        <div class="rules">
+          <div class="rule"><span class="badge">📦</span> Deliver cargo from <b>LOAD</b> to <b>DISCH</b></div>
+          <div class="rule"><span class="badge">⛽</span> Refill fuel at <b>BUNKER</b> stations</div>
+          <div class="rule"><span class="badge">⚠️</span> Evade <b>PSC</b> pursuit and weather hazards</div>
+        </div>
+
+        <button id="startBtn" class="primary">START OPERATION</button>
+        <p class="hint">Press Space to Begin</p>
+        <p class="hint2">Controls: Arrow keys / WASD. Double-tap movement key to dash.</p>
+      </div>
+    </div>
+
+    <div id="gameover" class="overlay" hidden>
+      <div class="panel">
+        <h2 id="resultTitle">FAILED</h2>
+        <p id="resultReason" class="reason"></p>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="slabel">Final Score</div>
+            <div class="svalue" id="finalScore">0</div>
+          </div>
+          <div class="stat">
+            <div class="slabel">Total Time</div>
+            <div class="svalue" id="finalTime">0:00</div>
+          </div>
+        </div>
+
+        <button id="retryBtn" class="primary alt">RETRY MISSION</button>
+        <p class="hint">Press Space to Restart</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="./main.js"></script>
+</body>
+</html>
